@@ -1,10 +1,220 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>page tloloum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Théophane Loloum</title>
+<meta name="description" content="Théophane Loloum, PhD student at CEA and the University of Bordeaux. Topological data analysis for scientific imaging and materials modelling.">
+<link rel="canonical" href="https://tloloum.github.io/">
+<meta property="og:title" content="Théophane Loloum">
+<meta property="og:description" content="PhD student at CEA and the University of Bordeaux. Topological data analysis for scientific imaging and materials modelling.">
+<meta property="og:image" content="https://tloloum.github.io/assets/partage.jpg">
+<meta property="og:url" content="https://tloloum.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+/* Langue : ?lang=fr|en, sinon dernier choix, sinon langue du navigateur. */
+(function () {
+  var l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang'); } catch (e) {}
+  if (l !== 'fr' && l !== 'en') l = /^fr/i.test(navigator.language) ? 'fr' : 'en';
+  document.documentElement.lang = l;
+  document.documentElement.classList.add('js');
+})();
+</script>
 </head>
 <body>
-page tloloum
+<!--
+  MODE D'EMPLOI
+  Chaque texte existe en deux versions côte à côte : lang="fr" et lang="en".
+  Seule la version de la langue choisie s'affiche. Pensez à modifier les deux.
+  Des modèles prêts à copier (publication, projet, ligne de CV) sont en commentaire
+  dans chaque section.
+-->
+
+<header class="top">
+  <nav>
+    <a href="#publications">Publications</a>
+    <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="langue" type="button" hidden></button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="slab">
+    <h1>Théophane<br>Loloum</h1>
+    <p lang="fr">Doctorant au CEA et à l’Université de Bordeaux</p>
+    <p lang="en">PhD student at CEA and the University of Bordeaux</p>
+  </div>
+  <div class="stage" id="stage">
+    <picture>
+      <source media="(max-width: 799px)" srcset="assets/impact-portrait.webp">
+      <img src="assets/impact.webp" width="960" height="515" alt="">
+    </picture>
+    <video id="film" src="assets/impact.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <canvas id="ecran" aria-hidden="true"></canvas>
+    <input id="volet" type="range" min="0" max="100" value="50" step="1">
+    <div class="volet" aria-hidden="true">
+      <span class="g"><span lang="fr">Images brutes</span><span lang="en">Raw footage</span></span>
+      <span class="d"><span lang="fr">Débris suivis</span><span lang="en">Tracked debris</span></span>
+    </div>
+  </div>
+  <div class="legend">
+    <button id="lecture" type="button" hidden></button>
+    <p lang="fr">Débris éjectés par un impact à hypervitesse, filmés à la caméra ultra-rapide. Faites glisser la séparation pour comparer les images brutes et les débris suivis par <a href="#publications">DebrisTracer</a>. L’éclairage du fond est corrigé pour l’affichage.</p>
+    <p lang="en">Debris ejected by a hypervelocity impact, filmed with an ultra-high-speed camera. Drag the divider to compare the raw footage with the debris tracked by <a href="#publications">DebrisTracer</a>. Background lighting is evened out for display.</p>
+  </div>
+</section>
+
+<section class="row" id="recherche">
+  <h2><span lang="fr">Recherche</span><span lang="en">Research</span></h2>
+  <div class="intro">
+    <p lang="fr">Ma thèse porte sur l’analyse topologique de données pour la modélisation des matériaux. Elle est dirigée par Fabien Vivodtzev (CEA) et <a href="https://julien-tierny.github.io/">Julien Tierny</a> (CNRS, Sorbonne Université).</p>
+    <p lang="en">My thesis is on topological data analysis for materials modelling. It is supervised by Fabien Vivodtzev (CEA) and <a href="https://julien-tierny.github.io/">Julien Tierny</a> (CNRS, Sorbonne University).</p>
+    <p lang="fr">Je développe des méthodes pour extraire et suivre des structures dans des images d’expériences bruitées, puis en tirer des mesures physiques fiables, comme la vitesse et la masse de chaque débris.</p>
+    <p lang="en">I develop methods that extract and track structures in noisy experimental images, then turn them into reliable physical measurements, such as the speed and mass of each piece of debris.</p>
+  </div>
+</section>
+
+<section class="row" id="publications">
+  <h2>Publications</h2>
+  <div>
+    <article>
+      <h3 lang="en" class="toujours">DebrisTracer: Reliable Tracking in Hypervelocity Impact Fast Imaging</h3>
+      <p class="auteurs"><b>Théophane Loloum</b>, Fabien Vivodtzev, David Hébert, Baptiste Reynier, Michel Arrigoni, Julien Tierny</p>
+      <p lang="fr">IEEE Transactions on Visualization and Computer Graphics, à paraître. Accepté à IEEE VIS 2026, Boston.</p>
+      <p lang="en">IEEE Transactions on Visualization and Computer Graphics, to appear. Accepted at IEEE VIS 2026, Boston.</p>
+      <ul class="liens">
+        <li><a href="https://arxiv.org/pdf/2607.15986">PDF</a></li>
+        <li><a href="https://arxiv.org/abs/2607.15986">arXiv</a></li>
+        <li><a href="https://youtu.be/2e9cPrvrKlo"><span lang="fr">Vidéo</span><span lang="en">Video</span></a></li>
+        <li><a href="https://github.com/tloloum/DebrisTracer">Code</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.19334114"><span lang="fr">Données</span><span lang="en">Data</span></a></li>
+      </ul>
+      <p lang="fr">Une méthode de suivi topologique, enrichie d’hypothèses physiques, qui suit automatiquement les débris d’un impact à hypervitesse. Elle divise par 47 l’erreur sur la masse éjectée par rapport aux outils établis du domaine, et fait apparaître trois familles de débris.</p>
+      <p lang="en">A topological tracking method, extended with physical assumptions, that automatically follows the debris of a hypervelocity impact. It reduces the error on ejected mass by a factor of 47 over established tools in the field, and reveals three families of debris.</p>
+
+      <div class="familles">
+        <figure>
+          <img src="assets/debris-fast.webp" width="900" height="803" loading="lazy" alt="">
+          <figcaption><b><span lang="fr">Rapides</span><span lang="en">Fast</span></b><span lang="fr">Plus de 400 m/s, dans un cône étroit de ±10°</span><span lang="en">Over 400 m/s, in a narrow ±10° cone</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/debris-medium.webp" width="900" height="803" loading="lazy" alt="">
+          <figcaption><b><span lang="fr">Intermédiaires</span><span lang="en">Medium</span></b><span lang="fr">De 120 à 400 m/s, dans un cône de ±35°</span><span lang="en">120 to 400 m/s, in a ±35° cone</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/debris-slow.webp" width="900" height="803" loading="lazy" alt="">
+          <figcaption><b><span lang="fr">Lents</span><span lang="en">Slow</span></b><span lang="fr">Moins de 120 m/s, dans un large cône de ±45°</span><span lang="en">Under 120 m/s, in a wide ±45° cone</span></figcaption>
+        </figure>
+      </div>
+
+      <details>
+        <summary><span lang="fr">Citer cet article (BibTeX)</span><span lang="en">Cite this paper (BibTeX)</span></summary>
+<pre id="bib">@article{loloum2026debristracer,
+  title   = {{DebrisTracer: Reliable Tracking in Hypervelocity
+             Impact Fast Imaging}},
+  author  = {Loloum, Th{\'e}ophane and Vivodtzev, Fabien and
+             H{\'e}bert, David and Reynier, Baptiste and
+             Arrigoni, Michel and Tierny, Julien},
+  journal = {IEEE Transactions on Visualization and
+             Computer Graphics},
+  year    = {2026},
+  note    = {Proc. of IEEE VIS 2026, to appear.
+             arXiv:2607.15986}
+}</pre>
+        <button id="copier" type="button" hidden></button>
+      </details>
+    </article>
+
+    <!-- MODÈLE : nouvelle publication
+    <article>
+      <h3 lang="en" class="toujours">Titre de l'article</h3>
+      <p class="auteurs"><b>Théophane Loloum</b>, Coauteur, Coauteur</p>
+      <p lang="fr">Revue ou conférence, année.</p>
+      <p lang="en">Journal or conference, year.</p>
+      <ul class="liens"><li><a href="...">PDF</a></li></ul>
+    </article>
+    -->
+  </div>
+</section>
+
+<section class="row" id="projets">
+  <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
+  <div>
+    <article>
+      <h3><a href="https://github.com/tloloum/DebrisTracer">DebrisTracer</a></h3>
+      <p lang="fr">Le code C++ de l’article, construit sur <a href="https://topology-tool-kit.github.io/">TTK</a> et utilisable dans ParaView. Un exemple fourni reproduit la première figure de l’article. Licence BSD.</p>
+      <p lang="en">The C++ code behind the paper, built on <a href="https://topology-tool-kit.github.io/">TTK</a> and usable in ParaView. A bundled example reproduces the paper’s first figure. BSD licence.</p>
+    </article>
+    <article>
+      <h3><a href="https://doi.org/10.5281/zenodo.19334114"><span lang="fr">Base d’acquisitions d’impacts</span><span lang="en">Impact acquisition database</span></a></h3>
+      <p lang="fr">Huit séquences d’impacts filmées à la caméra ultra-rapide : cinq à 90°, deux à 45° et une par laser. Données libres (CC BY 4.0), prêtes à ouvrir dans ParaView.</p>
+      <p lang="en">Eight impact sequences filmed with an ultra-high-speed camera: five at 90°, two at 45° and one laser-driven. Open data (CC BY 4.0), ready to open in ParaView.</p>
+    </article>
+
+    <!-- MODÈLE : nouveau projet
+    <article>
+      <h3><a href="https://github.com/tloloum/...">Nom du projet</a></h3>
+      <p lang="fr">Ce que fait le projet, en une ou deux phrases.</p>
+      <p lang="en">What the project does, in one or two sentences.</p>
+    </article>
+    -->
+  </div>
+</section>
+
+<section class="row" id="cv">
+  <h2>CV</h2>
+  <div>
+    <!-- CV EN PDF : déposez le fichier dans assets/cv.pdf puis décommentez.
+    <p><a href="assets/cv.pdf"><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download CV (PDF)</span></a></p>
+    -->
+    <dl>
+      <div>
+        <dt><span lang="fr">En cours</span><span lang="en">Current</span></dt>
+        <dd>
+          <b><span lang="fr">Doctorat, CEA et Université de Bordeaux</span><span lang="en">PhD, CEA and University of Bordeaux</span></b>
+          <span lang="fr">Analyse topologique de données pour la modélisation des matériaux</span>
+          <span lang="en">Topological data analysis for materials modelling</span>
+        </dd>
+      </div>
+      <!-- MODÈLE : diplôme, stage ou emploi (du plus récent au plus ancien)
+      <div>
+        <dt>2022 – 2024</dt>
+        <dd>
+          <b><span lang="fr">Diplôme, établissement</span><span lang="en">Degree, institution</span></b>
+          <span lang="fr">Spécialité ou sujet</span>
+          <span lang="en">Major or topic</span>
+        </dd>
+      </div>
+      -->
+      <div>
+        <dt><span lang="fr">Outils</span><span lang="en">Tools</span></dt>
+        <dd>C++, Python, TTK, ParaView</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="row" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <p class="mail"><a href="mailto:theophane.loloum@cea.fr">theophane.loloum@cea.fr</a></p>
+    <ul class="liens">
+      <li><a href="https://github.com/tloloum">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/theophaneloloum/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0006-5795-339X">ORCID</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="site.js"></script>
 </body>
 </html>
